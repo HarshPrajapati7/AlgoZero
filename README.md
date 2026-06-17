@@ -1,4 +1,4 @@
-# Architecting a Zero-Connectivity Crypto-UPI: A State-of-the-Art Offline Payment Protocol on the Algorand Blockchain
+# Architecting a Zero-Connectivity Crypto-UPI: A State-of-the-Art Offline Payment Protocol
 
 A production-grade architectural blueprint and comprehensive implementation for offline-first decentralized payments on the Algorand blockchain. This system treats offline exchanges as domain-separated, cryptographically signed IOUs that are settled asynchronously via a collateralized escrow smart contract.
 
