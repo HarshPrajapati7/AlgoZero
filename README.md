@@ -754,5 +754,3 @@ Contributions are welcome! Please fork this repository and submit pull requests 
 ## 📧 Contact
 
 For questions, security concerns, or collaboration inquiries, please contact the development team through the project repository.
-#   A l g o Z e r o  
- 
