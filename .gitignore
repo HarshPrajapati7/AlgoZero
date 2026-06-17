@@ -1,0 +1,9 @@
+.gradle/
+.idea/
+build/
+**/build/
+.pytest_cache/
+__pycache__/
+.venv/
+local.properties
+

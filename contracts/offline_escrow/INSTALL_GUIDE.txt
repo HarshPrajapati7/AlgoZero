@@ -1,0 +1,118 @@
+================================================================
+OFFLINE ESCROW SMART CONTRACT - DEPLOYMENT INSTRUCTIONS
+================================================================
+
+YOUR ACCOUNT DETAILS (Generated):
+    Public Address: ZIY6C5QGATFILU4FLFUQYKBG2IZA7MD3WLFAS53VSB5NUO77D364XVDEIE
+    
+    Mnemonic (SAVE THIS):
+    party faint tent adapt defense wrap bike whisper rich fragile harbor truth 
+    range crowd clinic change viable october design balcony pencil jeans spawn 
+    abstract ship
+
+================================================================
+STEP 1: GET FREE TESTNET ALGO (5 minutes)
+================================================================
+
+1. Open browser: https://testnet-dispenser.algotech.io/
+2. Paste this address: ZIY6C5QGATFILU4FLFUQYKBG2IZA7MD3WLFAS53VSB5NUO77D364XVDEIE
+3. Click "Get TestNet Token"
+4. Wait for 10 ALGO to arrive in your account
+   - Check status: https://testnet.algoexplorer.io/address/ZIY6C5QGATFILU4FLFUQYKBG2IZA7MD3WLFAS53VSB5NUO77D364XVDEIE
+
+================================================================
+STEP 2: COMPILE THE CONTRACT (2 minutes)
+================================================================
+
+THE ISSUE: Puya compiler is not available for Python 3.9 on your system.
+
+SOLUTIONS:
+
+OPTION A: Use Docker (Easiest)
+    1. Install Docker: https://www.docker.com/products/docker-desktop
+    2. Run from f:\Offline Algorand\contracts\offline_escrow:
+       docker run -v %cd%:/work puya compile /work/contract.py -O3
+    3. This generates the artifact/ folder with TEAL files
+
+OPTION B: Use AlgoKit directly
+    1. Install AlgoKit: 
+       pip install algokit
+    2. Navigate to project root:
+       cd f:\Offline Algorand
+    3. Run:
+       algokit localnet start
+       algokit project deploy testnet
+    4. It will prompt for your mnemonic and deploy automatically
+
+OPTION C: Use AlgoNode's Web IDE (Fastest, No Installation)
+    1. Go to: https://github.com/algorand/puya/releases
+    2. Or use Algorand Composer IDE for manual deployment
+    3. Paste the contract content and compile
+    4. Use compiled TEAL for manual deployment
+
+================================================================
+STEP 3: DEPLOY THE CONTRACT
+================================================================
+
+After you have:
+    ✓ Testnet ALGO in your account
+    ✓ Compiled TEAL files in artifact/ folder
+
+Go to the next step:
+
+Option A: Using AlgoKit (Recommended)
+    cd f:\Offline Algorand
+    algokit project deploy testnet
+    
+    When prompted:
+    - Enter: party faint tent adapt defense wrap bike whisper rich fragile harbor truth range crowd clinic change viable october design balcony pencil jeans spawn abstract ship
+    - Select testnet
+
+Option B: Using Python Script
+    cd f:\Offline Algorand\contracts\offline_escrow
+    python deploy_complete.py
+    
+    When prompted:
+    - Paste your mnemonic above
+
+================================================================
+STEP 4: YOU'LL GET
+================================================================
+
+After successful deployment, you'll see:
+
+✅ APPLICATION ID: 123456789        <-- THIS IS YOUR ANSWER!
+✅ TRANSACTION ID: ABCD1234...WXYZ  <-- AND THIS!
+
+================================================================
+STEP 5: UPDATE YOUR ANDROID APP (Optional)
+================================================================
+
+File: f:\Offline Algorand\android\local.properties
+
+Add:
+    CRYPTOUPI_ESCROW_APP_ID=123456789
+    CRYPTOUPI_ALGOD_URL=https://testnet-api.algonode.cloud
+    CRYPTOUPI_ALGOD_TOKEN=
+    CRYPTOUPI_GENESIS_HASH_B64=SGO1GKSN2MLNGSQYSRXSIH46IHEOCMXVDFCJZSMGVWV6EDTUTJQ
+
+================================================================
+SUPPORT / TROUBLESHOOTING
+================================================================
+
+Q: I don't have Docker or can't install Puya?
+A: Use AlgoKit CLI instead - it comes with Puya built in
+
+Q: Where do I get AlgoKit?
+A: pip install algokit
+
+Q: The deployment fails with "Invalid program"?
+A: Make sure you compiled the TEAL correctly
+
+Q: How long until deployment completes?
+A: Usually 30 seconds to 1 minute
+
+Q: I lost my mnemonic!
+A: Run generate_account.py again to create a new one
+
+================================================================
